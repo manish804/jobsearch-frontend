@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { JobSubmissionForm } from '../components/JobSubmissionForm';
 import { ResumeUploader } from '../components/ResumeUploader';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../lib/api';
 
 interface Application {
     id: string;

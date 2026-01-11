@@ -1,7 +1,6 @@
 import { useState, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../lib/api';
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 interface Resume {

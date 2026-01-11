@@ -6,7 +6,7 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
-    const { user, isLoading } = useAuth();
+    const { user, session, isLoading } = useAuth();
     const location = useLocation();
 
     if (isLoading) {
@@ -17,7 +17,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
         );
     }
 
-    if (!user) {
+    if (!user && !session) {
         return <Navigate to="/login" state={{ from: location }} replace />;
     }
 
